@@ -42,7 +42,7 @@ jobs:
         run: bash scripts/repro-check.sh
 
       # Gate 4 (mandatory): the ecosystem's canonical validator must pass on
-      # every checked-in plugin. Doctor 0.0.6 is pinned; its exit code is
+      # every checked-in plugin. Doctor 0.0.7 is pinned; its exit code is
       # non-zero on spec errors (e.g. DOC-7003 duplicate frontmatter), so a
       # single failing plugin fails the whole job.
       - name: Doctor validation
@@ -50,7 +50,7 @@ jobs:
           fail=0
           for plugin in github agent-browser context7 firecrawl redis sentry supabase figma cloudflare notion docker kubernetes postgresql; do
             echo "Checking $plugin..."
-            npx @hiai-gg/agent-plugins-doctor@0.0.6 check plugins/$plugin || fail=1
+            npx @hiai-gg/agent-plugins-doctor@0.0.7 check plugins/$plugin || fail=1
           done
           if [ $fail -ne 0 ]; then
             echo "Doctor validation failed"
