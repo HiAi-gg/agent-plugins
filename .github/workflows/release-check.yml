@@ -45,7 +45,7 @@ jobs:
           fail=0
           for plugin in github agent-browser context7 firecrawl redis sentry supabase figma cloudflare notion docker kubernetes postgresql; do
             echo "Checking $plugin..."
-            npx @hiai-gg/agent-plugins-doctor@0.0.7 check plugins/$plugin || fail=1
+            npx @hiai-gg/agent-plugins-doctor@0.0.8 check plugins/$plugin || fail=1
           done
           if [ $fail -ne 0 ]; then
             echo "Doctor validation failed"

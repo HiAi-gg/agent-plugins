@@ -15,7 +15,7 @@ work end to end:
 
 Every plugin here is generated from a declarative `plugin.yml` source,
 byte-identical to a fresh **Builder 0.1.0** regeneration, and passes the
-**Doctor 0.0.7** validator.
+**Doctor 0.0.8** validator.
 
 ### Which format should I use?
 
@@ -25,7 +25,7 @@ To review a plugin, start with its plugin.yml, inspect the generated manifest, M
 
 [![Agent Plugins](https://img.shields.io/badge/Agent%20Plugins-1.0.0-blue)](https://agent-plugins.org/)
 [![Builder](https://img.shields.io/badge/Builder-0.1.0-purple)](https://github.com/HiAi-gg/agent-plugins-builder)
-[![Doctor](https://img.shields.io/badge/Doctor-0.0.7-teal)](https://github.com/HiAi-gg/agent-plugins-doctor)
+[![Doctor](https://img.shields.io/badge/Doctor-0.0.8-teal)](https://github.com/HiAi-gg/agent-plugins-doctor)
 [![Release](https://img.shields.io/badge/Release-v0.0.4-orange)](https://github.com/HiAi-gg/agent-plugins/releases/tag/v0.0.4)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 [![Plugins](https://img.shields.io/badge/Plugins-13-green)](#plugins)
@@ -203,7 +203,7 @@ compare workflow and [CONTRIBUTING.md](CONTRIBUTING.md) for contribution rules.
 All 13 plugins are generated from declarative `plugin.yml` sources through
 [Agent Plugins Builder 0.1.0](https://github.com/HiAi-gg/agent-plugins-builder)
 and must remain reproducible from them. Every plugin also passes
-[Agent Plugins Doctor 0.0.7](https://github.com/HiAi-gg/agent-plugins-doctor)
+[Agent Plugins Doctor 0.0.8](https://github.com/HiAi-gg/agent-plugins-doctor)
 and independent validation against the official 1.0.0 schemas. See
 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for the full workflow.
 
@@ -216,7 +216,7 @@ Every pull request and push to `main` runs
 - **Builder reproducibility** — all 13 plugins are regenerated with Builder
   0.1.0 and `plugin.json`, `mcp.json`, and every `skills/*/SKILL.md` must be
   byte-identical to the committed files.
-- **Doctor 0.0.7** — the ecosystem validator runs on all 13 plugins.
+- **Doctor 0.0.8** — the ecosystem validator runs on all 13 plugins.
 - **Secret scan** — secret-like literals are rejected across generated
   content and plugin sources.
 - **Marketplace drift + validation** — the three client marketplace manifests
