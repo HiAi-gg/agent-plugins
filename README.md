@@ -2,7 +2,7 @@
 
 **Build, validate, and use portable Agent Plugins.**
 
-This is HiAI's curated collection of portable
+This is HiAi's curated collection of portable
 [Agent Plugins](https://agent-plugins.org/) — trusted MCP and CLI
 integrations paired with focused Agent Skills, safe defaults, and
 reproducible builds. It ships alongside the two tools that make the format
@@ -15,11 +15,17 @@ work end to end:
 
 Every plugin here is generated from a declarative `plugin.yml` source,
 byte-identical to a fresh **Builder 0.1.0** regeneration, and passes the
-**Doctor 0.0.7** validator.
+**Doctor 0.0.8** validator.
+
+### Which format should I use?
+
+These 13 integrations stay on 1.0.0 for compatibility with the pinned npm tools. The [1.1.0 specification](https://github.com/agentplugins/agent-plugins-spec/blob/main/spec/1.1.0.md) adds portable hooks. None of the current integrations needs them. The comparison script checks hooks.json whenever present. A schema upgrade requires compatible released tools and a client review.
+
+To review a plugin, start with its plugin.yml, inspect the generated manifest, MCP command or endpoint and required permissions, then follow its README. Reproducibility checks cover generated files. They do not authenticate to providers or test live accounts.
 
 [![Agent Plugins](https://img.shields.io/badge/Agent%20Plugins-1.0.0-blue)](https://agent-plugins.org/)
 [![Builder](https://img.shields.io/badge/Builder-0.1.0-purple)](https://github.com/HiAi-gg/agent-plugins-builder)
-[![Doctor](https://img.shields.io/badge/Doctor-0.0.7-teal)](https://github.com/HiAi-gg/agent-plugins-doctor)
+[![Doctor](https://img.shields.io/badge/Doctor-0.0.8-teal)](https://github.com/HiAi-gg/agent-plugins-doctor)
 [![Release](https://img.shields.io/badge/Release-v0.0.4-orange)](https://github.com/HiAi-gg/agent-plugins/releases/tag/v0.0.4)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 [![Plugins](https://img.shields.io/badge/Plugins-13-green)](#plugins)
@@ -55,15 +61,15 @@ labels are defined in [docs/TRUST_POLICY.md](docs/TRUST_POLICY.md).
 | [notion](plugins/notion)               | Search, understand, and summarize Notion workspace knowledge.                                                              | Remote MCP + Skills  | User auth required | Trust A     |
 | [docker](plugins/docker)               | Safe Docker and Compose inspection and troubleshooting workflows.                                                          | Skills-only          | Skills-only        | Trust A     |
 | [kubernetes](plugins/kubernetes)       | Read-first Kubernetes inspection, workload diagnosis, and cluster troubleshooting.                                         | MCP + Skills         | Runtime verified   | Trust B     |
-| [postgresql](plugins/postgresql)       | Safe, read-only PostgreSQL inspection, query diagnosis, and health workflows — powered by the **bundled HiAI Native MCP**. | Bundled MCP + Skills | Runtime verified   | HiAI Native |
+| [postgresql](plugins/postgresql)       | Safe, read-only PostgreSQL inspection, query diagnosis, and health workflows — powered by the **bundled HiAi Native MCP**. | Bundled MCP + Skills | Runtime verified   | HiAi Native |
 
 **Trust labels**: **Trust A** = first-party / vendor-owned upstream (most
 plugins); **Trust B** = established community upstream that passed explicit
-review (agent-browser, kubernetes); **HiAI Native** = runtime owned and
-maintained directly by HiAI (postgresql's bundled MCP).
+review (agent-browser, kubernetes); **HiAi Native** = runtime owned and
+maintained directly by HiAi (postgresql's bundled MCP).
 
-**PostgreSQL**: the postgresql plugin is the collection's **HiAI Native**
-highlight — its MCP server is bundled with the plugin and maintained by HiAI
+**PostgreSQL**: the postgresql plugin is the collection's **HiAi Native**
+highlight — its MCP server is bundled with the plugin and maintained by HiAi
 (no third-party PostgreSQL MCP dependency). PostgreSQL **14–18 are tested**
 and **19 beta compatibility is tested** (pre-release; not
 production-supported). See [docs/POSTGRESQL_SUPPORT.md](docs/POSTGRESQL_SUPPORT.md).
@@ -72,7 +78,7 @@ production-supported). See [docs/POSTGRESQL_SUPPORT.md](docs/POSTGRESQL_SUPPORT.
 
 Agent Plugins is a portable, vendor-neutral standard for packaging Agent
 Skills and MCP servers so they work across compatible clients. This
-repository publishes HiAI's plugins in that format — one structure,
+repository publishes HiAi's plugins in that format — one structure,
 reproducible from declarative sources through Agent Plugins Builder.
 
 Every plugin ships **safe defaults**: read/inspect-first behavior, no
@@ -100,7 +106,7 @@ LICENSE
 `mcp.json`):
 
 ```
-packages/postgres-mcp/    (postgresql only — the bundled HiAI PostgreSQL MCP)
+packages/postgres-mcp/    (postgresql only — the bundled HiAi PostgreSQL MCP)
 ```
 
 **Do NOT copy** (authoring sources / development files):
@@ -197,7 +203,7 @@ compare workflow and [CONTRIBUTING.md](CONTRIBUTING.md) for contribution rules.
 All 13 plugins are generated from declarative `plugin.yml` sources through
 [Agent Plugins Builder 0.1.0](https://github.com/HiAi-gg/agent-plugins-builder)
 and must remain reproducible from them. Every plugin also passes
-[Agent Plugins Doctor 0.0.7](https://github.com/HiAi-gg/agent-plugins-doctor)
+[Agent Plugins Doctor 0.0.8](https://github.com/HiAi-gg/agent-plugins-doctor)
 and independent validation against the official 1.0.0 schemas. See
 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for the full workflow.
 
@@ -210,7 +216,7 @@ Every pull request and push to `main` runs
 - **Builder reproducibility** — all 13 plugins are regenerated with Builder
   0.1.0 and `plugin.json`, `mcp.json`, and every `skills/*/SKILL.md` must be
   byte-identical to the committed files.
-- **Doctor 0.0.7** — the ecosystem validator runs on all 13 plugins.
+- **Doctor 0.0.8** — the ecosystem validator runs on all 13 plugins.
 - **Secret scan** — secret-like literals are rejected across generated
   content and plugin sources.
 - **Marketplace drift + validation** — the three client marketplace manifests
@@ -237,7 +243,7 @@ MCP unit tests.
 - **Trust B**: established community upstream that passed explicit review —
   currently agent-browser (`vercel-labs/agent-browser` CLI) and kubernetes
   (`containers/kubernetes-mcp-server`).
-- **HiAI Native**: runtime owned and maintained directly by HiAI — currently
+- **HiAi Native**: runtime owned and maintained directly by HiAi — currently
   PostgreSQL (bundled MCP).
 
 All plugins default to read/inspect-first behavior; credentials are never

@@ -50,4 +50,11 @@ make_fixture "$mcp"
 printf '{"mcpServers":{}}\n' >"$mcp/checked/mcp.json"
 expect_failure "one-sided mcp.json" "$mcp/checked" "$mcp/generated"
 
+printf '%s\n' '{}' >"$clean/checked/hooks.json"
+expect_failure "missing hooks.json" "$clean/checked" "$clean/generated"
+printf '%s\n' '{"hooks":{}}' >"$clean/generated/hooks.json"
+expect_failure "changed hooks.json" "$clean/checked" "$clean/generated"
+cp "$clean/generated/hooks.json" "$clean/checked/hooks.json"
+bash "$COMPARE" "$clean/checked" "$clean/generated"
+
 echo "PASS: reproducibility comparison regressions"

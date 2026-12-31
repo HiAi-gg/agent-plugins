@@ -18,13 +18,11 @@ done
 
 diff -u "$CHECKED/plugin.json" "$GENERATED/plugin.json"
 
-if [ -f "$CHECKED/mcp.json" ] || [ -f "$GENERATED/mcp.json" ]; then
-  if [ ! -f "$CHECKED/mcp.json" ] || [ ! -f "$GENERATED/mcp.json" ]; then
-    echo "mcp.json presence differs between checked-in and generated output" >&2
-    exit 1
+for component in mcp.json hooks.json; do
+  if [ -f "$CHECKED/$component" ] || [ -f "$GENERATED/$component" ]; then
+    diff -u "$CHECKED/$component" "$GENERATED/$component"
   fi
-  diff -u "$CHECKED/mcp.json" "$GENERATED/mcp.json"
-fi
+done
 
 list_skills() {
   local root="$1"

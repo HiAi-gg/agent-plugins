@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Align CI with Doctor 0.0.8 and compare optional hooks.json during reproducibility checks.
+
 ## [0.0.4] — 2026-09-03
 
 ### Fixed
